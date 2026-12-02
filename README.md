@@ -83,7 +83,8 @@ Found a bug or want a feature? [Open an issue](https://github.com/sandip-mane/mu
 
 ```bash
 npm run build                # writes dist/
-muxy extension dev .         # load, build and reload on save
+npm run load                 # build, load into Muxy and enable
+npm run dev                  # load, build and reload on save
 ```
 
 Source is in `src/`: `background.js` (session logic) and `menu.html` (the top-bar menu).

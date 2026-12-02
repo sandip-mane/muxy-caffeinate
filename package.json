@@ -5,7 +5,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "load": "npm run build && muxy extension load . && muxy extension enable caffeinate",
+    "dev": "muxy extension dev ."
   },
   "muxy": {
     "description": "Keep your Mac awake from Muxy's top bar — for 5 minutes to 24 hours, until Muxy quits, or while AI agents like Claude, Codex or Cursor are working. macOS only: uses the built-in `caffeinate` command.",
