@@ -8,8 +8,8 @@
     "build": "node scripts/build.mjs"
   },
   "muxy": {
-    "description": "Keep your Mac awake from Muxy's top bar — for 5 minutes to 24 hours, until Muxy quits, or while AI agents like Claude, Codex or Cursor are working. Uses macOS `caffeinate`.",
-    "permissions": ["panels:write", "commands:exec", "storage:read", "storage:write", "agents:read", "notifications:write"],
+    "description": "Keep your Mac awake from Muxy's top bar — for 5 minutes to 24 hours, until Muxy quits, or while AI agents like Claude, Codex or Cursor are working. macOS only: uses the built-in `caffeinate` command.",
+    "permissions": ["panels:write", "commands:exec", "storage:read", "storage:write", "agents:read", "notifications:write", "system:open"],
     "events": ["agent.status"],
     "background": "background.js",
     "popovers": [{ "id": "menu", "entry": "menu.html", "width": 240, "height": 190 }],

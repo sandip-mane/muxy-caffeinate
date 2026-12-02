@@ -48,6 +48,8 @@ function guard(fn) {
   };
 }
 
+const SUPPORTED = muxy.app.info().platform === "macos";
+
 let session = null;
 let expiryTimer = null;
 let graceTimer = null;
@@ -160,6 +162,7 @@ function snapshot() {
     session,
     agents: { busy: agentsBusy(), graceEndsAt },
     settings,
+    supported: SUPPORTED,
     now: Date.now(),
   };
 }
@@ -171,6 +174,7 @@ function publish() {
 }
 
 function startSession({ mode, seconds, label }) {
+  if (!SUPPORTED) return;
   const allowDisplaySleep = session?.allowDisplaySleep ?? false;
   if (session) release();
   clearGrace();
@@ -296,6 +300,7 @@ muxy.events.subscribe("command.end-session", guard(endSession));
 const heartbeat = guard(() => muxy.storage.set("heartbeat", Date.now()));
 
 guard(() => {
+  if (!SUPPORTED) return publish();
   for (const agent of muxy.agents.list()) agentStatus[agent.worktreeID] = agent.status;
   const launch = detectLaunch();
   restore(launch);
@@ -303,5 +308,7 @@ guard(() => {
   heartbeat();
 })();
 
-setInterval(heartbeat, HEARTBEAT_MS);
-setInterval(guard(watchdog), WATCHDOG_MS);
+if (SUPPORTED) {
+  setInterval(heartbeat, HEARTBEAT_MS);
+  setInterval(guard(watchdog), WATCHDOG_MS);
+}

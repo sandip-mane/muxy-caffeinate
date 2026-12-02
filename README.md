@@ -2,6 +2,8 @@
 
 Keep your Mac awake from Muxy's top bar: for a set number of minutes or hours, until Muxy quits, or only while your AI agents are working. It uses macOS's built-in `caffeinate` command, so there is nothing else to install.
 
+**macOS only for now.** Muxy also runs on Windows and Linux; support for them is planned. On those platforms the menu says so and offers the feedback link instead of sessions.
+
 ![Caffeinate menu](screenshots/menu.png)
 
 ## Session types
@@ -71,6 +73,11 @@ Ending a session yourself does not send a notification.
 | `panels:write` | Opens the menu from the top bar and updates the cup icon. |
 | `storage:read`, `storage:write` | Remembers the current session and your settings. |
 | `notifications:write` | Tells you when a timed session ends or agents go idle. |
+| `system:open` | Opens the GitHub issues page from **Send feedback**. |
+
+## Feedback
+
+Found a bug or want a feature? [Open an issue](https://github.com/sandip-mane/muxy-caffeinate/issues), or use **Settings → Send feedback** in the menu.
 
 ## Development
 
